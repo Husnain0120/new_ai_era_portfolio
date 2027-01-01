@@ -96,31 +96,19 @@ export default function Navbar() {
     if (!audio) return;
 
     audio.volume = 0.45;
-    const rafCleanup: (() => void) | null = null;
 
-    const tryUnmutedAutoplay = async () => {
-      if (userStoppedRef.current) return;
-      try {
-        audio.muted = false;
-        audio.volume = 0.45;
-        await audio.play();
-        setIsPlaying(true);
-        setIsBlocked(false);
-      } catch {
-        // Browser blocked unmuted autoplay — start muted immediately (allowed by browsers)
-        try {
-          audio.muted = true;
-          audio.volume = 0;
-          await audio.play();
-          // Audio is running muted; wait for first gesture to unmute
-          setIsBlocked(true);
-          setIsPlaying(false);
-          attachInstantUnlock();
-        } catch {
-          // Even muted autoplay failed; attach unlock
-          attachInstantUnlock();
-        }
-      }
+    const events = [
+      'pointerdown',
+      'touchstart',
+      'click',
+      'keydown',
+      'wheel',
+      'scroll',
+      'mousemove',
+    ];
+
+    const cleanupUnlockListeners = () => {
+      events.forEach(ev => window.removeEventListener(ev, unlockAudio, true));
     };
 
     const unlockAudio = async () => {
@@ -139,20 +127,6 @@ export default function Navbar() {
       }
     };
 
-    const events = [
-      'pointerdown',
-      'touchstart',
-      'click',
-      'keydown',
-      'wheel',
-      'scroll',
-      'mousemove',
-    ];
-
-    const cleanupUnlockListeners = () => {
-      events.forEach(ev => window.removeEventListener(ev, unlockAudio, true));
-    };
-
     const attachInstantUnlock = () => {
       events.forEach(ev =>
         window.addEventListener(ev, unlockAudio, {
@@ -162,8 +136,33 @@ export default function Navbar() {
       );
     };
 
+    const tryUnmutedAutoplay = async () => {
+      if (userStoppedRef.current) return;
+      try {
+        audio.muted = false;
+        audio.volume = 0.45;
+        await audio.play();
+        setIsPlaying(true);
+        setIsBlocked(false);
+      } catch {
+        // Browser blocked unmuted autoplay — start muted immediately
+        try {
+          audio.muted = true;
+          audio.volume = 0;
+          await audio.play();
+          setIsBlocked(true);
+          setIsPlaying(false);
+          attachInstantUnlock();
+        } catch {
+          // Even muted autoplay failed; attach unlock
+          attachInstantUnlock();
+        }
+      }
+    };
+
     // Try immediately + after metadata loads
     tryUnmutedAutoplay();
+
     const onCanPlay = () => {
       if (!userStoppedRef.current && audio.paused) {
         tryUnmutedAutoplay();
@@ -172,7 +171,7 @@ export default function Navbar() {
     audio.addEventListener('canplay', onCanPlay);
     audio.addEventListener('loadeddata', onCanPlay);
 
-    // Also retry once after short delay in case source loads slowly
+    // Retry once after short delay in case source loads slowly
     const t1 = setTimeout(() => {
       if (!userStoppedRef.current && audio.paused) {
         tryUnmutedAutoplay();
@@ -184,7 +183,6 @@ export default function Navbar() {
       audio.removeEventListener('canplay', onCanPlay);
       audio.removeEventListener('loadeddata', onCanPlay);
       cleanupUnlockListeners();
-      if (rafCleanup) rafCleanup();
     };
   }, []);
 
