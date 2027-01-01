@@ -79,6 +79,7 @@ export default function Navbar() {
   const [activeNav, setActiveNav] = useState<string>('About');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [isBlocked, setIsBlocked] = useState<boolean>(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const userStoppedRef = useRef(false);
 
@@ -89,91 +90,129 @@ export default function Navbar() {
     { label: 'Journey', href: '#journey' },
   ];
 
-  /* ================= ROBUST AUTOPLAY + INSTANT UNLOCK ================= */
+  /* ================= AUTOPLAY + MUTED FALLBACK + INSTANT UNLOCK ================= */
   useEffect(() => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    audio.volume = 0.5;
+    audio.volume = 0.45;
+    const rafCleanup: (() => void) | null = null;
 
-    const tryPlay = () => {
+    const tryUnmutedAutoplay = async () => {
       if (userStoppedRef.current) return;
-      if (!audio.paused) return;
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => {
-          // Browser autoplay policy blocked; will unlock on first interaction
-        });
-    };
-
-    // Immediate attempts + timed retries
-    tryPlay();
-    const t1 = setTimeout(tryPlay, 150);
-    const t2 = setTimeout(tryPlay, 600);
-    const t3 = setTimeout(tryPlay, 1400);
-
-    const onCanPlay = () => tryPlay();
-    audio.addEventListener('canplay', onCanPlay);
-    audio.addEventListener('canplaythrough', onCanPlay);
-    audio.addEventListener('loadeddata', onCanPlay);
-
-    // Unlock on ANY first interaction anywhere on page
-    const unlockOnInteract = () => {
-      if (userStoppedRef.current) return;
-      if (audio.paused) {
-        audio
-          .play()
-          .then(() => setIsPlaying(true))
-          .catch(() => {});
+      try {
+        audio.muted = false;
+        audio.volume = 0.45;
+        await audio.play();
+        setIsPlaying(true);
+        setIsBlocked(false);
+      } catch {
+        // Browser blocked unmuted autoplay — start muted immediately (allowed by browsers)
+        try {
+          audio.muted = true;
+          audio.volume = 0;
+          await audio.play();
+          // Audio is running muted; wait for first gesture to unmute
+          setIsBlocked(true);
+          setIsPlaying(false);
+          attachInstantUnlock();
+        } catch {
+          // Even muted autoplay failed; attach unlock
+          attachInstantUnlock();
+        }
       }
     };
 
-    const interactionEvents = [
+    const unlockAudio = async () => {
+      if (userStoppedRef.current) return;
+      try {
+        audio.muted = false;
+        audio.volume = 0.45;
+        if (audio.paused) {
+          await audio.play();
+        }
+        setIsPlaying(true);
+        setIsBlocked(false);
+        cleanupUnlockListeners();
+      } catch {
+        // still blocked
+      }
+    };
+
+    const events = [
       'pointerdown',
       'touchstart',
       'click',
       'keydown',
-      'scroll',
       'wheel',
+      'scroll',
+      'mousemove',
     ];
-    interactionEvents.forEach(ev =>
-      window.addEventListener(ev, unlockOnInteract, { passive: true })
-    );
+
+    const cleanupUnlockListeners = () => {
+      events.forEach(ev => window.removeEventListener(ev, unlockAudio, true));
+    };
+
+    const attachInstantUnlock = () => {
+      events.forEach(ev =>
+        window.addEventListener(ev, unlockAudio, {
+          capture: true,
+          passive: true,
+        })
+      );
+    };
+
+    // Try immediately + after metadata loads
+    tryUnmutedAutoplay();
+    const onCanPlay = () => {
+      if (!userStoppedRef.current && audio.paused) {
+        tryUnmutedAutoplay();
+      }
+    };
+    audio.addEventListener('canplay', onCanPlay);
+    audio.addEventListener('loadeddata', onCanPlay);
+
+    // Also retry once after short delay in case source loads slowly
+    const t1 = setTimeout(() => {
+      if (!userStoppedRef.current && audio.paused) {
+        tryUnmutedAutoplay();
+      }
+    }, 250);
 
     return () => {
       clearTimeout(t1);
-      clearTimeout(t2);
-      clearTimeout(t3);
       audio.removeEventListener('canplay', onCanPlay);
-      audio.removeEventListener('canplaythrough', onCanPlay);
       audio.removeEventListener('loadeddata', onCanPlay);
-      interactionEvents.forEach(ev =>
-        window.removeEventListener(ev, unlockOnInteract)
-      );
+      cleanupUnlockListeners();
+      if (rafCleanup) rafCleanup();
     };
   }, []);
 
-  const toggleMusic = () => {
+  const toggleMusic = async () => {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (isPlaying || !audio.paused) {
+    if (!audio.paused && !audio.muted) {
       userStoppedRef.current = true;
       audio.pause();
       setIsPlaying(false);
-    } else {
-      userStoppedRef.current = false;
-      audio
-        .play()
-        .then(() => setIsPlaying(true))
-        .catch(() => setIsPlaying(false));
+      return;
+    }
+
+    userStoppedRef.current = false;
+    try {
+      audio.muted = false;
+      audio.volume = 0.45;
+      await audio.play();
+      setIsPlaying(true);
+      setIsBlocked(false);
+    } catch {
+      setIsPlaying(false);
     }
   };
 
   return (
     <header className="fixed top-4 left-0 right-0 z-50 px-4">
-      {/* Equalizer Keyframes */}
       <style jsx global>{`
         @keyframes eqBar {
           0%,
@@ -194,13 +233,19 @@ export default function Navbar() {
         playsInline
         preload="auto"
         className="hidden"
-        onPlay={() => setIsPlaying(true)}
+        onPlay={() => {
+          if (!audioRef.current?.muted) setIsPlaying(true);
+        }}
         onPause={() => {
           if (userStoppedRef.current) setIsPlaying(false);
         }}
+        onVolumeChange={() => {
+          const a = audioRef.current;
+          if (a) setIsPlaying(!a.paused && !a.muted);
+        }}
       >
-        <source src="/blackinblack.mp3" type="audio/mpeg" />
         <source src="/music.mp3" type="audio/mpeg" />
+        <source src="/blackinblack.mp3" type="audio/mpeg" />
         <source
           src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
           type="audio/mpeg"
@@ -278,11 +323,19 @@ export default function Navbar() {
             aria-label={
               isPlaying ? 'Stop background music' : 'Play background music'
             }
-            title={isPlaying ? 'Stop Music' : 'Play Music'}
+            title={
+              isPlaying
+                ? 'Stop Music'
+                : isBlocked
+                  ? 'Tap / Scroll to enable music'
+                  : 'Play Music'
+            }
             className={`group relative ml-2 flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-300 active:scale-90 ${
               isPlaying
                 ? 'border-[#e6b884]/80 bg-gradient-to-br from-[#e6b884]/30 via-[#d4a373]/15 to-transparent text-[#f5dfc3] shadow-[0_0_20px_rgba(230,184,132,0.35)] hover:shadow-[0_0_28px_rgba(230,184,132,0.55)]'
-                : 'border-white/15 bg-white/[0.04] text-[#c7c0b5] hover:border-[#e6b884]/60 hover:text-[#e6b884] hover:bg-[#e6b884]/10'
+                : isBlocked
+                  ? 'border-[#e6b884]/60 bg-[#e6b884]/10 text-[#e6b884] animate-pulse'
+                  : 'border-white/15 bg-white/[0.04] text-[#c7c0b5] hover:border-[#e6b884]/60 hover:text-[#e6b884] hover:bg-[#e6b884]/10'
             }`}
           >
             {isPlaying ? (
@@ -290,6 +343,8 @@ export default function Navbar() {
                 <EqualizerBars active={true} />
                 <span className="pointer-events-none absolute -inset-0.5 rounded-full border border-[#e6b884]/40 animate-ping opacity-30" />
               </>
+            ) : isBlocked ? (
+              <MutedSoundIcon className="w-4 h-4" />
             ) : (
               <PlayWaveIcon className="w-4 h-4 translate-x-[0.5px]" />
             )}
@@ -304,7 +359,7 @@ export default function Navbar() {
           </Link>
         </div>
 
-        {/* Mobile Right Controls: Pro Music Icon + Menu */}
+        {/* Mobile Right Controls */}
         <div className="lg:hidden flex items-center gap-2">
           <button
             type="button"
@@ -315,7 +370,9 @@ export default function Navbar() {
             className={`relative flex h-8 w-8 items-center justify-center rounded-full border transition-all active:scale-90 ${
               isPlaying
                 ? 'border-[#e6b884]/80 bg-[#e6b884]/20 text-[#f5dfc3] shadow-[0_0_14px_rgba(230,184,132,0.35)]'
-                : 'border-white/20 bg-white/[0.06] text-[#c7c0b5]'
+                : isBlocked
+                  ? 'border-[#e6b884]/60 bg-[#e6b884]/10 text-[#e6b884] animate-pulse'
+                  : 'border-white/20 bg-white/[0.06] text-[#c7c0b5]'
             }`}
           >
             {isPlaying ? (
@@ -323,6 +380,8 @@ export default function Navbar() {
                 <EqualizerBars active={true} />
                 <span className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[#e6b884] shadow-[0_0_8px_#e6b884]" />
               </>
+            ) : isBlocked ? (
+              <MutedSoundIcon className="w-3.5 h-3.5" />
             ) : (
               <PlayWaveIcon className="w-3.5 h-3.5 translate-x-[0.5px]" />
             )}
@@ -356,7 +415,6 @@ export default function Navbar() {
               </Link>
             ))}
 
-            {/* Mobile Menu Icon-only Music Toggle Row */}
             <div className="mt-2 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
               <div className="flex items-center gap-2">
                 <Link
@@ -394,7 +452,9 @@ export default function Navbar() {
                 className={`relative flex h-10 w-10 items-center justify-center rounded-full border transition-all active:scale-90 ${
                   isPlaying
                     ? 'border-[#e6b884]/80 bg-gradient-to-br from-[#e6b884]/30 to-transparent text-[#f5dfc3] shadow-[0_0_18px_rgba(230,184,132,0.4)]'
-                    : 'border-white/20 bg-white/[0.05] text-[#c7c0b5]'
+                    : isBlocked
+                      ? 'border-[#e6b884]/60 bg-[#e6b884]/10 text-[#e6b884] animate-pulse'
+                      : 'border-white/20 bg-white/[0.05] text-[#c7c0b5]'
                 }`}
               >
                 {isPlaying ? (
@@ -402,6 +462,8 @@ export default function Navbar() {
                     <EqualizerBars active={true} />
                     <span className="pointer-events-none absolute -inset-0.5 rounded-full border border-[#e6b884]/40 animate-ping opacity-30" />
                   </>
+                ) : isBlocked ? (
+                  <MutedSoundIcon className="w-4 h-4" />
                 ) : (
                   <PlayWaveIcon className="w-4 h-4 translate-x-[0.5px]" />
                 )}

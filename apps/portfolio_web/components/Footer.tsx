@@ -25,7 +25,7 @@ export default function Footer() {
 
           <div className="mt-5 flex flex-wrap items-center gap-2.5">
             <Link
-              href="https://github.com"
+              href="https://github.com/Husnain0120"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[12.5px] text-[#e2dcd0] hover:border-[#e6b884] hover:text-[#e6b884]"
@@ -33,7 +33,7 @@ export default function Footer() {
               <GithubIcon className="w-4 h-4" /> GitHub
             </Link>
             <Link
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/muhammad-husnain-rashid-6000ba278/"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-[12.5px] text-[#e2dcd0] hover:border-[#e6b884] hover:text-[#e6b884]"
@@ -41,7 +41,7 @@ export default function Footer() {
               <LinkedinIcon className="w-4 h-4" /> LinkedIn
             </Link>
             <Link
-              href="https://www.fiverr.com"
+              href="https://www.fiverr.com/s/lr7rDaa"
               target="_blank"
               rel="noreferrer"
               className="flex items-center gap-2 rounded-full border border-[#1dbf73]/35 bg-[#1dbf73]/10 px-4 py-2 text-[12.5px] font-semibold text-[#1dbf73] hover:bg-[#1dbf73] hover:text-black"

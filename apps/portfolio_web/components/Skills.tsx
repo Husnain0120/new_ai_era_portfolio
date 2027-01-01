@@ -1,6 +1,7 @@
 'use client';
 
-import { FiverrIcon, GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon } from './Icons';
+import Fiverr_svg_icon from './icons/Fiverr_svg_icon';
 import { TiltCard, useReveal } from './PortfolioUtils';
 
 export default function Skills() {
@@ -240,7 +241,7 @@ export default function Skills() {
                   rel="noreferrer"
                   className="flex items-center gap-2 rounded-xl border border-[#1dbf73]/40 bg-[#1dbf73]/10 px-3.5 py-2.5 text-[13px] font-semibold text-[#1dbf73] hover:bg-[#1dbf73] hover:text-black transition-all"
                 >
-                  <FiverrIcon className="w-4 h-4" /> Fiverr ↗
+                  <Fiverr_svg_icon /> Fiverr ↗
                 </a>
               </div>
             </div>

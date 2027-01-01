@@ -166,7 +166,7 @@ export default function Hero() {
                 aria-label="WhatsApp"
                 className="glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[#e2dcd0] hover:border-[#e6b884] hover:text-[#e6b884] transition-all"
               >
-                <WhatsappIcon className="w-5 h-5" />
+                <WhatsappIcon className="w-8 h-8" />
               </a>
             </div>
           </div>
