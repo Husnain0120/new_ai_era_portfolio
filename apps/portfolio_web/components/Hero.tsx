@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from './Icons';
 import { useReveal } from './PortfolioUtils';
@@ -118,48 +119,48 @@ export default function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
-            <a
+            <Link
               href="#work"
               className="glass-pill rounded-full px-7 py-3.5 text-[14px] font-semibold text-[#f6f2ea] hover:border-[#d4a373] hover:bg-[#d4a373]/20 transition-all flex items-center gap-2"
             >
               Explore Projects <span>↗</span>
-            </a>
-            <a
+            </Link>
+            <Link
               href="mailto:muhammadhusnainrashid.bs@gmail.com"
               className="px-4 py-3.5 text-[14px] font-medium text-[#e6b884] hover:text-white transition-colors flex items-center gap-1.5"
             >
               Start a conversation <span>↗</span>
-            </a>
+            </Link>
 
             <div className="flex items-center gap-2.5 sm:ml-2">
-              <a
-                href="https://github.com"
+              <Link
+                href="https://github.com/Husnain0120"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
                 className="glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[#e2dcd0] hover:border-[#e6b884] hover:text-[#e6b884] transition-all"
               >
                 <GithubIcon className="w-5 h-5" />
-              </a>
-              <a
-                href="https://linkedin.com"
+              </Link>
+              <Link
+                href="https://www.linkedin.com/in/muhammad-husnain-rashid-6000ba278/"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
                 className="glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[#e2dcd0] hover:border-[#e6b884] hover:text-[#e6b884] transition-all"
               >
                 <LinkedinIcon className="w-5 h-5" />
-              </a>
-              <a
-                href="https://www.fiverr.com"
+              </Link>
+              <Link
+                href="https://www.fiverr.com/s/qbxbZyp"
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Fiverr"
                 className="glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[#1dbf73] hover:border-[#1dbf73] hover:bg-[#1dbf73]/15 transition-all"
               >
                 <Fiverr_svg_icon />
-              </a>
-              <a
+              </Link>
+              <Link
                 href="https://wa.me/923121980087"
                 target="_blank"
                 rel="noreferrer"
@@ -167,7 +168,7 @@ export default function Hero() {
                 className="glass-pill flex h-11 w-11 items-center justify-center rounded-full text-[#e2dcd0] hover:border-[#e6b884] hover:text-[#e6b884] transition-all"
               >
                 <WhatsappIcon className="w-8 h-8" />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
