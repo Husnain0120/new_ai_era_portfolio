@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import Fiverr_svg_icon from './icons/Fiverr_svg_icon';
 import { TiltCard, useReveal } from './PortfolioUtils';
@@ -219,30 +220,30 @@ export default function Skills() {
                 </p>
               </div>
               <div className="mt-6 flex flex-wrap gap-2.5">
-                <a
-                  href="https://github.com"
+                <Link
+                  href="https://github.com/Husnain0120"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-[13px] font-semibold text-white hover:border-[#e6b884] hover:text-[#e6b884] transition-all"
                 >
                   <GithubIcon className="w-4 h-4" /> GitHub ↗
-                </a>
-                <a
-                  href="https://linkedin.com"
+                </Link>
+                <Link
+                  href="https://www.linkedin.com/in/muhammad-husnain-rashid-6000ba278/"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 py-2.5 text-[13px] font-semibold text-white hover:border-[#e6b884] hover:text-[#e6b884] transition-all"
                 >
                   <LinkedinIcon className="w-4 h-4" /> LinkedIn ↗
-                </a>
-                <a
-                  href="https://www.fiverr.com"
+                </Link>
+                <Link
+                  href="https://www.fiverr.com/s/mmDmlm8"
                   target="_blank"
                   rel="noreferrer"
                   className="flex items-center gap-2 rounded-xl border border-[#1dbf73]/40 bg-[#1dbf73]/10 px-3.5 py-2.5 text-[13px] font-semibold text-[#1dbf73] hover:bg-[#1dbf73] hover:text-black transition-all"
                 >
                   <Fiverr_svg_icon /> Fiverr ↗
-                </a>
+                </Link>
               </div>
             </div>
           </TiltCard>

@@ -286,7 +286,7 @@ export default function Navbar() {
           {/* Socials */}
           <div className="flex items-center gap-1.5 ml-2 pl-2 border-l border-white/10">
             <Link
-              href="https://github.com"
+              href="https://github.com/Husnain0120"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"
@@ -295,7 +295,7 @@ export default function Navbar() {
               <GithubIcon className="w-3.5 h-3.5" />
             </Link>
             <Link
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/muhammad-husnain-rashid-6000ba278/"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -304,7 +304,7 @@ export default function Navbar() {
               <LinkedinIcon className="w-3.5 h-3.5" />
             </Link>
             <Link
-              href="https://www.fiverr.com"
+              href="https://www.fiverr.com/s/1EWEylr"
               target="_blank"
               rel="noreferrer"
               aria-label="Fiverr"
@@ -416,7 +416,7 @@ export default function Navbar() {
             <div className="mt-2 flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-4 py-3">
               <div className="flex items-center gap-2">
                 <Link
-                  href="https://github.com"
+                  href="https://github.com/Husnain0120"
                   target="_blank"
                   rel="noreferrer"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#e2dcd0]"
@@ -424,7 +424,7 @@ export default function Navbar() {
                   <GithubIcon className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/muhammad-husnain-rashid-6000ba278"
                   target="_blank"
                   rel="noreferrer"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#e2dcd0]"
@@ -432,7 +432,7 @@ export default function Navbar() {
                   <LinkedinIcon className="w-4 h-4" />
                 </Link>
                 <Link
-                  href="https://www.fiverr.com"
+                  href="https://www.fiverr.com/s/gvxvb0E"
                   target="_blank"
                   rel="noreferrer"
                   className="flex h-9 w-9 items-center justify-center rounded-full border border-[#1dbf73]/40 bg-[#1dbf73]/15 text-[#1dbf73]"
