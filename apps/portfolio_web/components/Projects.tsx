@@ -49,16 +49,18 @@ export default function Projects() {
           <div className="card-3d grid grid-cols-1 gap-8 rounded-3xl p-5 md:p-8 lg:grid-cols-12 items-center">
             <div className="lg:col-span-7">
               <div className="overflow-hidden rounded-2xl border border-[#d4a373]/30 bg-[#0b0a09] shadow-2xl">
-                <div className="flex items-center justify-between border-b border-white/[0.07] bg-[#121110] px-4 py-3">
-                  <div className="flex items-center gap-2">
-                    <span className="h-3 w-3 rounded-full bg-[#d4a373]/70" />
-                    <span className="h-3 w-3 rounded-full bg-white/15" />
-                    <span className="h-3 w-3 rounded-full bg-white/15" />
+                <div className="flex items-center justify-between gap-2 border-b border-white/[0.07] bg-[#121110] px-3 sm:px-4 py-2 sm:py-3">
+                  <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-[#d4a373]/70" />
+                    <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-white/15" />
+                    <span className="h-2.5 w-2.5 sm:h-3 sm:w-3 rounded-full bg-white/15" />
                   </div>
-                  <div className="rounded-md border border-white/[0.07] bg-black/60 px-4 sm:px-8 py-1 font-mono-label text-[10px] text-[#e6b884] truncate">
+                  <div className="min-w-0 flex-1 rounded-md border border-white/[0.07] bg-black/60 px-2 sm:px-4 py-0.5 sm:py-1 text-center font-mono-label text-[9px] sm:text-[10px] text-[#e6b884] truncate">
                     EDU LMS / School Management System
                   </div>
-                  <span className="text-[#e6b884] text-sm">↗</span>
+                  <span className="text-[#e6b884] text-xs sm:text-sm shrink-0">
+                    ↗
+                  </span>
                 </div>
 
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
@@ -69,25 +71,27 @@ export default function Projects() {
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080807] via-[#080807]/45 to-transparent" />
 
-                  <div className="absolute top-4 left-4 flex flex-wrap gap-2">
-                    <span className="rounded-full border border-[#d4a373]/50 bg-black/70 px-3 py-1 font-mono-label text-[10px] text-[#e6b884] backdrop-blur-md">
-                      JWT AUTH + REST API + ROLE bASE ACCESS
+                  {/* ✅ Responsive badges — wrap cleanly on mobile, never overlap */}
+                  <div className="absolute top-2 left-2 right-2 flex flex-wrap gap-1 sm:top-4 sm:left-4 sm:right-auto sm:gap-2">
+                    <span className="rounded-full border border-[#d4a373]/50 bg-black/70 px-2 py-0.5 font-mono-label text-[8px] leading-tight text-[#e6b884] backdrop-blur-md sm:px-3 sm:py-1 sm:text-[10px]">
+                      JWT AUTH + REST API + RBAC
                     </span>
-                    <span className="rounded-full border border-emerald-400/40 bg-emerald-950/70 px-3 py-1 font-mono-label text-[10px] text-emerald-300 backdrop-blur-md">
+                    <span className="rounded-full border border-emerald-400/40 bg-emerald-950/70 px-2 py-0.5 font-mono-label text-[8px] leading-tight text-emerald-300 backdrop-blur-md sm:px-3 sm:py-1 sm:text-[10px]">
                       VIDEO UPLOAD
                     </span>
                   </div>
 
-                  <div className="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-label text-[10px] text-[#d6d0c4]">
+                  {/* ✅ Bottom bar — tech stack hidden on mobile, Private pill stays */}
+                  <div className="absolute bottom-2 left-2 right-2 flex flex-wrap items-center justify-between gap-2 sm:bottom-4 sm:left-4 sm:right-4">
+                    <span className="hidden sm:inline font-mono-label text-[10px] text-[#d6d0c4]">
                       NEXT.JS / NODE.JS / MONGODB / DOCKER / VERCEL / GITHUB
                     </span>
                     {isPrivate ? (
-                      <div className="flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-3.5 py-1.5 text-[11px] font-semibold text-white hover:border-[#e6b884] hover:text-[#e6b884] backdrop-blur-md">
+                      <div className="flex items-center gap-1.5 rounded-full border border-white/20 bg-black/70 px-2.5 py-1 text-[10px] sm:px-3.5 sm:py-1.5 sm:text-[11px] font-semibold text-white hover:border-[#e6b884] hover:text-[#e6b884] backdrop-blur-md">
                         <svg
                           xmlns="http://www.w3.org/2000/svg"
-                          width="15"
-                          height="15"
+                          width="13"
+                          height="13"
                           viewBox="0 0 24 24"
                           fill="none"
                           stroke="#bab095"
@@ -188,7 +192,7 @@ export default function Projects() {
           </div>
         </TiltCard>
 
-        {/* ✅ 3 CARDS — full width + hover Preview */}
+        {/* ✅ 3 CARDS — hover preview on desktop, always-visible button on mobile */}
         <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 md:items-stretch">
           {/* ===== Card 02: Ranius ===== */}
           <TiltCard className="h-full">
@@ -217,12 +221,14 @@ export default function Projects() {
                     NEXT.JS + CLERK AUTH
                   </span>
 
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  {/* ✅ Mobile: button always visible at bottom. Desktop: dark overlay on hover */}
+                  <div className="absolute inset-0 flex items-end justify-center p-3 opacity-100 transition-opacity duration-300 md:items-center md:opacity-0 md:group-hover:opacity-100">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-gradient-to-t md:from-black/55 md:via-black/55 md:to-black/55" />
                     <Link
                       href="https://linkdeen-clone-with-next-js.vercel.app/"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#e6b884] px-3.5 py-1.5 text-[11px] font-semibold text-black hover:bg-white transition-colors"
+                      className="relative inline-flex items-center gap-1.5 rounded-full bg-[#e6b884] px-3.5 py-1.5 text-[11px] font-semibold text-black hover:bg-white transition-colors"
                     >
                       Live Preview ↗
                     </Link>
@@ -235,7 +241,6 @@ export default function Projects() {
                   <div className="font-mono-label text-[9px] text-[#e6b884]">
                     02 / PROFESSIONAL NETWORKING
                   </div>
-                  {/* ✅ Amber dot + In Progress */}
                   <span className="flex items-center gap-1 font-mono-label text-[8px] text-[#8a8378]">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                     In Progress
@@ -309,12 +314,13 @@ export default function Projects() {
                     NEXT.JS + STRIPE + SANITY
                   </span>
 
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="absolute inset-0 flex items-end justify-center p-3 opacity-100 transition-opacity duration-300 md:items-center md:opacity-0 md:group-hover:opacity-100">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-gradient-to-t md:from-black/55 md:via-black/55 md:to-black/55" />
                     <Link
                       href="https://e-ranius.vercel.app/"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#e6b884] px-3.5 py-1.5 text-[11px] font-semibold text-black hover:bg-white transition-colors"
+                      className="relative inline-flex items-center gap-1.5 rounded-full bg-[#e6b884] px-3.5 py-1.5 text-[11px] font-semibold text-black hover:bg-white transition-colors"
                     >
                       Live Preview ↗
                     </Link>
@@ -327,7 +333,6 @@ export default function Projects() {
                   <div className="font-mono-label text-[9px] text-[#e6b884]">
                     03 / E-COMMERCE PLATFORM
                   </div>
-                  {/* ✅ Green dot + Complete */}
                   <span className="flex items-center gap-1 font-mono-label text-[8px] text-[#8a8378]">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                     Complete
@@ -408,12 +413,13 @@ export default function Projects() {
                     NEXT.JS + SHADCN + NEXTAUTH
                   </span>
 
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/55 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  <div className="absolute inset-0 flex items-end justify-center p-3 opacity-100 transition-opacity duration-300 md:items-center md:opacity-0 md:group-hover:opacity-100">
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent md:bg-gradient-to-t md:from-black/55 md:via-black/55 md:to-black/55" />
                     <Link
                       href="https://edu-manage-monorepo.vercel.app/blogs"
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[#e6b884] px-3.5 py-1.5 text-[11px] font-semibold text-black hover:bg-white transition-colors"
+                      className="relative inline-flex items-center gap-1.5 rounded-full bg-[#e6b884] px-3.5 py-1.5 text-[11px] font-semibold text-black hover:bg-white transition-colors"
                     >
                       Live Preview ↗
                     </Link>
@@ -426,7 +432,6 @@ export default function Projects() {
                   <div className="font-mono-label text-[9px] text-[#e6b884]">
                     04 / AI CONTENT &amp; BLOGGING
                   </div>
-                  {/* ✅ Amber dot + In Progress */}
                   <span className="flex items-center gap-1 font-mono-label text-[8px] text-[#8a8378]">
                     <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
                     In Progress
